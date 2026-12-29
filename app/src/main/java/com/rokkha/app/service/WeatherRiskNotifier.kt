@@ -48,7 +48,7 @@ object WeatherRiskNotifier {
             .setStyle(NotificationCompat.BigTextStyle().bigText(
                 details + "\nএটি পূর্বাভাসভিত্তিক সতর্কতা; স্থানীয় কর্তৃপক্ষের নির্দেশনা অনুসরণ করুন।"
             ))
-            .setCategory(NotificationCompat.CATEGORY_WARNING)
+            .setCategory("warning")
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
             .setOngoing(false)
