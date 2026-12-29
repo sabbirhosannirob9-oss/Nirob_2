@@ -158,6 +158,7 @@ fun LiveMapScreen() {
                     }
                 }
                 Text("৬৪ জেলার সীমানা · জেলা নির্বাচন করুন", color = Color(0xFF15324B), fontWeight = FontWeight.Bold)
+                Text("সীমানা ডেটা: Bangladesh Geocode · Open data", color = Color(0xFF637B8C), fontSize = 10.sp)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(districts.sortedBy { it.name }) { d ->
                         FilterChip(selected = selected == d.name, onClick = { selected = d.name }, label = { Text(d.name) })
