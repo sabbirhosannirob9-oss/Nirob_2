@@ -1,6 +1,7 @@
 // Three-page Bengali onboarding with swipe navigation and first-run completion.
 package com.rokkha.app.ui.onboarding
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -10,9 +11,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.Emergency
-import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -20,10 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.rokkha.app.R
 import com.rokkha.app.RokkhaColors
 import kotlinx.coroutines.launch
 
@@ -113,31 +114,26 @@ fun OnboardingScreen(onFinish: () -> Unit) {
 
 @Composable
 private fun OnboardingIllustration(index: Int, modifier: Modifier = Modifier) {
-    val icon = when (index) {
-        0 -> Icons.Filled.Cloud
-        1 -> Icons.Filled.Sensors
-        else -> Icons.Filled.Emergency
-    }
-    val glow = when (index) {
-        0 -> Color(0xFF138BFF)
-        1 -> Color(0xFFFF3B58)
-        else -> Color(0xFF00D9D0)
+    // Each onboarding page uses its own bundled vector illustration and works offline.
+    val illustration = when (index) {
+        0 -> R.drawable.onboarding_weather
+        1 -> R.drawable.onboarding_quake
+        else -> R.drawable.onboarding_sos
     }
     Box(
-        modifier.clip(RoundedCornerShape(24.dp)).background(
-            Brush.verticalGradient(listOf(glow.copy(alpha = 0.28f), Color(0xFF071A31), Color(0xFF020A17)))
-        ),
+        modifier.clip(RoundedCornerShape(24.dp))
+            .background(Color(0xFF061A35)),
         contentAlignment = Alignment.Center
     ) {
-        Box(Modifier.size(174.dp).clip(CircleShape)
-            .background(Brush.radialGradient(listOf(glow.copy(alpha = 0.35f), Color.Transparent))))
-        Icon(icon, contentDescription = null, tint = glow, modifier = Modifier.size(118.dp))
-        if (index == 2) {
-            Surface(Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp),
-                shape = RoundedCornerShape(28.dp), color = Color(0xFFE92342)) {
-                Text("SOS", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold,
-                    modifier = Modifier.padding(horizontal = 30.dp, vertical = 9.dp))
-            }
-        }
+        Image(
+            painter = painterResource(illustration),
+            contentDescription = when (index) {
+                0 -> "ঝড় ও আবহাওয়ার সতর্কতার ছবি"
+                1 -> "ফোনের কম্পন শনাক্তকরণের ছবি"
+                else -> "জরুরি SOS সহায়তার ছবি"
+            },
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
     }
 }
