@@ -5,7 +5,9 @@ import android.content.Context
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -60,40 +62,58 @@ class WeatherWorker(
         const val KEY_LATITUDE = "weather_latitude"
         const val KEY_LONGITUDE = "weather_longitude"
         private const val UNIQUE_WORK_NAME = "rokkha_periodic_weather_refresh"
+        private const val INITIAL_WORK_NAME = "rokkha_initial_weather_refresh"
 
-        /** Schedule after location permission is granted and a usable location is available. */
+        /** Enqueue an initial refresh and then keep refreshing every three hours. */
         fun schedule(context: Context, latitude: Double, longitude: Double) {
             if (!latitude.isFinite() || !longitude.isFinite() ||
                 latitude !in -90.0..90.0 || longitude !in -180.0..180.0
             ) return
 
-            val request = PeriodicWorkRequestBuilder<WeatherWorker>(3, TimeUnit.HOURS)
-                .setInputData(workDataOf(
-                    KEY_LATITUDE to latitude,
-                    KEY_LONGITUDE to longitude
-                ))
-                .setConstraints(
-                    Constraints.Builder()
-                        .setRequiredNetworkType(NetworkType.CONNECTED)
-                        .build()
-                )
+            val input = workDataOf(
+                KEY_LATITUDE to latitude,
+                KEY_LONGITUDE to longitude
+            )
+            val constraints = Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED)
+                .build()
+            val manager = WorkManager.getInstance(context.applicationContext)
+
+            val initialRequest = OneTimeWorkRequestBuilder<WeatherWorker>()
+                .setInputData(input)
+                .setConstraints(constraints)
                 .setBackoffCriteria(
                     androidx.work.BackoffPolicy.EXPONENTIAL,
                     30,
                     TimeUnit.SECONDS
                 )
                 .build()
+            manager.enqueueUniqueWork(
+                INITIAL_WORK_NAME,
+                ExistingWorkPolicy.KEEP,
+                initialRequest
+            )
 
-            WorkManager.getInstance(context.applicationContext).enqueueUniquePeriodicWork(
+            val periodicRequest = PeriodicWorkRequestBuilder<WeatherWorker>(3, TimeUnit.HOURS)
+                .setInputData(input)
+                .setConstraints(constraints)
+                .setBackoffCriteria(
+                    androidx.work.BackoffPolicy.EXPONENTIAL,
+                    30,
+                    TimeUnit.SECONDS
+                )
+                .build()
+            manager.enqueueUniquePeriodicWork(
                 UNIQUE_WORK_NAME,
                 ExistingPeriodicWorkPolicy.UPDATE,
-                request
+                periodicRequest
             )
         }
 
         fun cancel(context: Context) {
-            WorkManager.getInstance(context.applicationContext)
-                .cancelUniqueWork(UNIQUE_WORK_NAME)
+            val manager = WorkManager.getInstance(context.applicationContext)
+            manager.cancelUniqueWork(INITIAL_WORK_NAME)
+            manager.cancelUniqueWork(UNIQUE_WORK_NAME)
         }
     }
 }
