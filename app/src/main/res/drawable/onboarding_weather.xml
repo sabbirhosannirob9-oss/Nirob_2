@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vector illustration: cyclone, rain, lightning and weather warning. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="360dp" android:height="440dp" android:viewportWidth="360" android:viewportHeight="440">
-    <path android:fillColor="#071B38" android:pathData="M0,0h360v440h-360z"/>
-    <path android:fillColor="#102D56" android:pathData="M0,0h360v250h-360z"/>
-    <path android:fillColor="#194A7B" android:pathData="M0,190 C70,130 115,230 185,165 C250,100 300,165 360,120 L360,310 L0,310Z"/>
-    <path android:fillColor="#2B6AA0" android:pathData="M30,40 C60,10 100,20 120,50 C145,80 125,105 95,110 C60,115 35,95 45,70 C52,52 80,45 94,60 C108,75 94,90 78,87 C65,84 67,70 77,67 C85,65 90,72 86,77 C82,80 78,76 81,73"/>
-    <path android:fillColor="#00DDEB" android:pathData="M40,210 L32,250 L48,250 L38,292 L68,238 L51,238 L60,210Z"/>
-    <path android:fillColor="#00DDEB" android:pathData="M115,200 L107,236 L121,236 L112,270 L139,224 L124,224 L132,200Z"/>
-    <path android:fillColor="#00DDEB" android:pathData="M270,190 L262,226 L276,226 L267,260 L294,214 L279,214 L287,190Z"/>
-    <path android:fillColor="#0A1328" android:strokeColor="#00DCEB" android:strokeWidth="5" android:pathData="M102,175 Q180,145 258,175 L246,360 Q180,390 114,360Z"/>
-    <path android:fillColor="#07172C" android:pathData="M118,190 Q180,165 242,190 L232,344 Q180,368 128,344Z"/>
-    <path android:fillColor="#FF304E" android:pathData="M180,218 L235,315 L125,315Z"/>
-    <path android:fillColor="#FFF6F7" android:pathData="M180,244 L180,285 L190,285 L190,244Z"/>
-    <path android:fillColor="#FFF6F7" android:pathData="M180,295 m-6,0 a6,6 0,1 0,12 0 a6,6 0,1 0,-12 0"/>
-    <path android:fillColor="#00E5D4" android:pathData="M20,385 C80,365 115,380 155,390 C220,410 280,375 340,390 L340,440 L20,440Z"/>
+ android:width="360dp" android:height="260dp" android:viewportWidth="360" android:viewportHeight="260">
+ <path android:fillColor="#EAF7FF" android:pathData="M0,0h360v260h-360z"/>
+ <circle android:fillColor="#FFE7A3" android:fillAlpha="0.9" android:cx="286" android:cy="53" android:radius="30"/>
+ <path android:fillColor="#BCEBDF" android:pathData="M0,188 C60,145 102,177 153,160 C218,139 275,166 360,130 L360,260 L0,260Z"/>
+ <path android:fillColor="#67C8B2" android:pathData="M0,216 C78,177 125,202 190,184 C258,166 302,189 360,166 L360,260 L0,260Z"/>
+ <path android:fillColor="#FFFFFF" android:pathData="M89,101 C89,84 103,71 120,71 C130,48 164,44 181,64 C204,62 220,78 220,99 C239,102 247,119 239,134 C234,145 222,150 208,150 L113,150 C92,150 78,133 82,116 C83,109 85,105 89,101Z"/>
+ <path android:fillColor="#49A9D8" android:pathData="M150,154 L139,183 L154,183 L145,211 L180,172 L163,172 L174,154Z"/>
+ <path android:fillColor="#E45B67" android:pathData="M60,158 C60,144 71,133 85,133 C99,133 110,144 110,158 L110,215 L60,215Z"/>
+ <path android:fillColor="#F7C8A6" android:pathData="M72,119 C72,106 82,96 95,96 C108,96 118,106 118,119 L118,142 L72,142Z"/>
+ <path android:fillColor="#365C83" android:pathData="M67,117 C66,96 78,84 96,84 C112,84 123,98 120,117 C110,108 92,107 80,116Z"/>
+ <path android:fillColor="#F4B183" android:pathData="M230,173 C230,157 243,144 259,144 C275,144 288,157 288,173 L288,222 L230,222Z"/>
+ <path android:fillColor="#F0A35B" android:pathData="M241,141 C241,129 251,119 263,119 C275,119 285,129 285,141 L285,161 L241,161Z"/>
+ <path android:fillColor="#4E779D" android:pathData="M237,140 C237,120 249,110 265,110 C280,110 291,123 289,142 C275,133 253,133 237,142Z"/>
 </vector>
