@@ -3,6 +3,7 @@ package com.rokkha.app
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -42,22 +43,34 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private val locationPermissionLauncher = registerForActivityResult(
+    private val automationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) {
+        // Location controls weather scheduling; notification permission only controls visible alerts.
         scheduleWeatherAutomation()
     }
 
-    private fun requestLocationForAutomation() {
-        val fineGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        val coarseGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        if (fineGranted || coarseGranted) {
+    private fun requestPermissionsForAutomation() {
+        val permissions = mutableListOf(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissions += Manifest.permission.POST_NOTIFICATIONS
+        }
+        val locationGranted =
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val notificationGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+        if (locationGranted && notificationGranted) {
             scheduleWeatherAutomation()
         } else {
-            locationPermissionLauncher.launch(arrayOf(
-                Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION
-            ))
+            val missing = permissions.filter { permission ->
+                ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED
+            }.toTypedArray()
+            if (missing.isNotEmpty()) automationPermissionLauncher.launch(missing)
         }
     }
 
@@ -72,7 +85,7 @@ class MainActivity : ComponentActivity() {
                 onboardingDone = dataStore.data.first()[ONBOARDING_DONE] ?: false
                 delay(1_250)
                 showSplash = false
-                if (onboardingDone == true) requestLocationForAutomation()
+                if (onboardingDone == true) requestPermissionsForAutomation()
             }
 
             MaterialTheme {
@@ -83,7 +96,7 @@ class MainActivity : ComponentActivity() {
                             lifecycleScope.launch {
                                 dataStore.edit { it[ONBOARDING_DONE] = true }
                                 onboardingDone = true
-                                requestLocationForAutomation()
+                                requestPermissionsForAutomation()
                             }
                         })
                         showSos -> SosScreen(
