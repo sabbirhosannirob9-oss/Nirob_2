@@ -1,22 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Single-color adaptive icon layer for supported themed launchers. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M54,17 L85,29 L84,57 C83,75 70,88 54,96 C38,88 25,75 24,57 L23,29 Z" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3"
-        android:pathData="M54,24 L78,33 L77,56 C76,70 66,80 54,86 C42,80 32,70 31,56 L30,33 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M42,38 L48,34 L53,38 L58,36 L64,41 L68,46 L64,50 L68,55 L64,61 L61,70 L56,74 L52,69 L48,72 L44,65 L40,62 L42,56 L37,52 L40,46 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M54,48 m-4,0 a4,4 0,1 0,8 0 a4,4 0,1 0,-8 0" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,8 C67,17 80,19 94,22 L91,59 C88,79 72,94 54,101 C36,94 20,79 17,59 L14,22 C28,19 41,17 54,8Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="2.5" android:pathData="M54,15 C66,22 77,24 86,27 L83,58 C81,73 68,86 54,93 C40,86 27,73 25,58 L22,27 C31,24 42,22 54,15Z"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M43,35 L50,30 L56,34 L63,32 L69,40 L66,47 L72,53 L67,59 L68,67 L60,72 L56,81 L50,74 L44,76 L41,68 L35,64 L38,57 L33,51 L39,45 L36,40Z"/>
 </vector>
