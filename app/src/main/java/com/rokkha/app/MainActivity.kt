@@ -13,13 +13,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.sp
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.lifecycleScope
+import com.rokkha.app.ui.home.HomeScreen
 import com.rokkha.app.ui.onboarding.OnboardingScreen
 import com.rokkha.app.ui.splash.SplashScreen
 import kotlinx.coroutines.delay
@@ -50,14 +48,7 @@ class MainActivity : ComponentActivity() {
                                 onboardingDone = true
                             }
                         })
-                        else -> Box(
-                            Modifier.fillMaxSize().background(
-                                Brush.verticalGradient(listOf(RokkhaColors.Background, RokkhaColors.Panel))
-                            ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text("রক্ষা", color = RokkhaColors.Cyan, fontSize = 36.sp)
-                        }
+                        else -> HomeScreen()
                     }
                 }
             }
