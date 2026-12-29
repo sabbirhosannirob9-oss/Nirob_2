@@ -33,98 +33,56 @@ class QuakeAlarmActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.addFlags(
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
-                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-        )
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        window.statusBarColor = android.graphics.Color.WHITE
+        window.navigationBarColor = android.graphics.Color.WHITE
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
         startWarningEffects()
-
         setContent {
             var secondsLeft by remember { mutableIntStateOf(15) }
             DisposableEffect(Unit) {
                 timer = object : CountDownTimer(15_000L, 1_000L) {
-                    override fun onTick(millisUntilFinished: Long) {
-                        secondsLeft = ((millisUntilFinished + 999L) / 1_000L).toInt()
-                    }
-                    override fun onFinish() {
-                        secondsLeft = 0
-                        stopWarningEffects()
-                    }
+                    override fun onTick(millisUntilFinished: Long) { secondsLeft = ((millisUntilFinished + 999L) / 1_000L).toInt() }
+                    override fun onFinish() { secondsLeft = 0; stopWarningEffects() }
                 }.start()
                 onDispose { timer?.cancel() }
             }
-
-            Box(
-                Modifier.fillMaxSize().background(Color(0xFF071326)).padding(24.dp),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.fillMaxSize().background(Color(0xFFFFF7F7)).padding(24.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("অস্বাভাবিক কম্পন শনাক্ত", color = Color(0xFFFF5A64),
-                        fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                    Text("অস্বাভাবিক কম্পন শনাক্ত", color = Color(0xFFC62843), fontSize = 25.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(14.dp))
-                    Text("সতর্কতা বন্ধ হতে বাকি", color = Color(0xFFB9C9D9), fontSize = 15.sp)
-                    Text("$secondsLeft", color = Color.White, fontSize = 56.sp, fontWeight = FontWeight.Bold)
+                    Text("সতর্কতা বন্ধ হতে বাকি", color = Color(0xFF64758B), fontSize = 15.sp)
+                    Text("$secondsLeft", color = Color(0xFF172B43), fontSize = 56.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(12.dp))
-                    Text(
-                        "এটি ভূমিকম্পের নিশ্চিত প্রমাণ নয়। ফোনের নড়াচড়া বা আশপাশের কম্পন থেকেও সতর্কতা আসতে পারে। নিরাপদ স্থানে থাকার চেষ্টা করুন।",
-                        color = Color(0xFFB9C9D9), fontSize = 15.sp
-                    )
+                    Text("এটি ভূমিকম্পের নিশ্চিত প্রমাণ নয়। ফোনের নড়াচড়া বা আশপাশের কম্পন থেকেও সতর্কতা আসতে পারে। নিরাপদ স্থানে থাকার চেষ্টা করুন।",
+                        color = Color(0xFF64758B), fontSize = 15.sp)
                     Spacer(Modifier.height(28.dp))
-                    Button(
-                        onClick = { stopWarningEffects(); finish() },
-                        shape = RoundedCornerShape(24.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00DCD2))
-                    ) {
-                        Text("সতর্কতা বন্ধ করুন", color = Color(0xFF001626), fontWeight = FontWeight.Bold)
+                    Button(onClick = { stopWarningEffects(); finish() }, shape = RoundedCornerShape(24.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF078A83))) {
+                        Text("সতর্কতা বন্ধ করুন", color = Color.White, fontWeight = FontWeight.Bold)
                     }
                 }
             }
         }
     }
-
     private fun startWarningEffects() {
         try {
-            val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+            val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             ringtone = RingtoneManager.getRingtone(this, uri)?.apply {
-                audioAttributes = AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ALARM)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
+                audioAttributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) isLooping = true
                 play()
             }
         } catch (_: Exception) { }
-
-        vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            getSystemService(VibratorManager::class.java)?.defaultVibrator
-        } else {
-            @Suppress("DEPRECATION")
-            getSystemService(VIBRATOR_SERVICE) as? Vibrator
-        }
-        try {
-            vibrator?.let {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    it.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 500, 300), 0))
-                } else {
-                    @Suppress("DEPRECATION")
-                    it.vibrate(longArrayOf(0, 500, 300), 0)
-                }
-            }
-        } catch (_: Exception) { }
+        vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getSystemService(VibratorManager::class.java)?.defaultVibrator
+        else { @Suppress("DEPRECATION") getSystemService(VIBRATOR_SERVICE) as? Vibrator }
+        try { vibrator?.let { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) it.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 500, 300), 0)) else { @Suppress("DEPRECATION") it.vibrate(longArrayOf(0, 500, 300), 0) } } } catch (_: Exception) { }
     }
-
     private fun stopWarningEffects() {
-        timer?.cancel()
-        timer = null
+        timer?.cancel(); timer = null
         try { ringtone?.stop() } catch (_: Exception) { }
-        ringtone = null
-        vibrator?.cancel()
+        ringtone = null; vibrator?.cancel()
     }
-
-    override fun onDestroy() {
-        stopWarningEffects()
-        super.onDestroy()
-    }
+    override fun onDestroy() { stopWarningEffects(); super.onDestroy() }
 }
