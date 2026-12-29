@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import com.rokkha.app.ui.home.HomeScreen
 import com.rokkha.app.ui.onboarding.OnboardingScreen
 import com.rokkha.app.ui.splash.SplashScreen
+import com.rokkha.app.ui.sos.SosScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             var showSplash by remember { mutableStateOf(true) }
             var onboardingDone by remember { mutableStateOf<Boolean?>(null) }
+            var showSos by remember { mutableStateOf(false) }
             LaunchedEffect(Unit) {
                 onboardingDone = dataStore.data.first()[ONBOARDING_DONE] ?: false
                 delay(1250)
@@ -48,7 +50,14 @@ class MainActivity : ComponentActivity() {
                                 onboardingDone = true
                             }
                         })
-                        else -> HomeScreen()
+                        else -> if (showSos) {
+                            SosScreen(
+                                onBack = { showSos = false },
+                                onManageContacts = { showSos = false }
+                            )
+                        } else {
+                            HomeScreen(onOpenSos = { showSos = true })
+                        }
                     }
                 }
             }
