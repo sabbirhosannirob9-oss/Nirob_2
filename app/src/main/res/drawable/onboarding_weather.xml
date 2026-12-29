@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector illustration: cyclone, rain, lightning and weather warning. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="440dp" android:viewportWidth="360" android:viewportHeight="440">
+    <path android:fillColor="#071B38" android:pathData="M0,0h360v440h-360z"/>
+    <path android:fillColor="#102D56" android:pathData="M0,0h360v250h-360z"/>
+    <path android:fillColor="#194A7B" android:pathData="M0,190 C70,130 115,230 185,165 C250,100 300,165 360,120 L360,310 L0,310Z"/>
+    <path android:fillColor="#2B6AA0" android:pathData="M30,40 C60,10 100,20 120,50 C145,80 125,105 95,110 C60,115 35,95 45,70 C52,52 80,45 94,60 C108,75 94,90 78,87 C65,84 67,70 77,67 C85,65 90,72 86,77 C82,80 78,76 81,73"/>
+    <path android:fillColor="#00DDEB" android:pathData="M40,210 L32,250 L48,250 L38,292 L68,238 L51,238 L60,210Z"/>
+    <path android:fillColor="#00DDEB" android:pathData="M115,200 L107,236 L121,236 L112,270 L139,224 L124,224 L132,200Z"/>
+    <path android:fillColor="#00DDEB" android:pathData="M270,190 L262,226 L276,226 L267,260 L294,214 L279,214 L287,190Z"/>
+    <path android:fillColor="#0A1328" android:strokeColor="#00DCEB" android:strokeWidth="5" android:pathData="M102,175 Q180,145 258,175 L246,360 Q180,390 114,360Z"/>
+    <path android:fillColor="#07172C" android:pathData="M118,190 Q180,165 242,190 L232,344 Q180,368 128,344Z"/>
+    <path android:fillColor="#FF304E" android:pathData="M180,218 L235,315 L125,315Z"/>
+    <path android:fillColor="#FFF6F7" android:pathData="M180,244 L180,285 L190,285 L190,244Z"/>
+    <path android:fillColor="#FFF6F7" android:pathData="M180,295 m-6,0 a6,6 0,1 0,12 0 a6,6 0,1 0,-12 0"/>
+    <path android:fillColor="#00E5D4" android:pathData="M20,385 C80,365 115,380 155,390 C220,410 280,375 340,390 L340,440 L20,440Z"/>
+</vector>
