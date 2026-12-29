@@ -23,6 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rokkha.app.data.weather.WeatherRepository
 import com.rokkha.app.data.weather.WeatherResult
+import com.rokkha.app.data.db.AppDatabase
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.json.Json
 import com.rokkha.app.util.LocationHelper
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -39,6 +42,7 @@ fun WeatherScreen() {
     val scope = rememberCoroutineScope()
     val locationHelper = remember(context) { LocationHelper(context) }
     val repository = remember { WeatherRepository() }
+    val database = remember(context) { AppDatabase.getInstance(context) }
     var result by remember { mutableStateOf<WeatherResult?>(null) }
     var loading by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("আপনার এলাকার আবহাওয়ার তথ্য আনতে রিফ্রেশ চাপুন।") }
@@ -55,14 +59,24 @@ fun WeatherScreen() {
                 return@launch
             }
             when (val response = repository.fetchForecast(location.latitude, location.longitude)) {
-                is WeatherResult.Success -> { result = response; message = "" }
+                is WeatherResult.Success -> { result = response; message = "সর্বশেষ আপডেট: এখন" }
                 is WeatherResult.Failure -> message = response.message
             }
             loading = false
         }
     }
 
-    LaunchedEffect(Unit) { refresh() }
+    LaunchedEffect(Unit) {
+        val cached = runCatching { database.weatherCacheDao().getLatest() }.getOrNull()
+        if (cached != null) {
+            val parsed = runCatching { Json { ignoreUnknownKeys = true }.decodeFromString<com.rokkha.app.data.weather.WeatherResponse>(cached.responseJson) }.getOrNull()
+            if (parsed != null) {
+                result = WeatherResult.Success(parsed)
+                message = "শেষ সংরক্ষিত আবহাওয়ার তথ্য দেখানো হচ্ছে"
+            }
+        }
+        refresh()
+    }
     val weather = (result as? WeatherResult.Success)?.forecast
     val current = weather?.current
     val daily = weather?.daily
