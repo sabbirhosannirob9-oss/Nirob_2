@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,6 +41,7 @@ fun EarthquakeScreen() {
     var refreshed by remember { mutableLongStateOf(0L) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
+    var landPolygons by remember { mutableStateOf<List<List<Pair<Double, Double>>>>(emptyList()) }
 
     suspend fun load() {
         loading = true
@@ -76,7 +78,22 @@ fun EarthquakeScreen() {
         loading = false
     }
 
-    LaunchedEffect(Unit) { while (true) { load(); kotlinx.coroutines.delay(60_000) } }
+    LaunchedEffect(Unit) {
+        landPolygons = withContext(Dispatchers.IO) {
+            runCatching {
+                val root = Json.parseToJsonElement(context.assets.open("world_land_simplified.json").bufferedReader().use { it.readText() }).jsonObject
+                root["polygons"]!!.jsonArray.mapNotNull { ring ->
+                    ring.jsonArray.mapNotNull { pair ->
+                        val a = pair.jsonArray
+                        val lon = a.getOrNull(0)?.jsonPrimitive?.doubleOrNull
+                        val lat = a.getOrNull(1)?.jsonPrimitive?.doubleOrNull
+                        if (lon != null && lat != null) lon to lat else null
+                    }.takeIf { it.size > 2 }
+                }
+            }.getOrElse { emptyList() }
+        }
+        while (true) { load(); kotlinx.coroutines.delay(60_000) }
+    }
     LazyColumn(
         Modifier.fillMaxSize().background(Color(0xFFF6F9FD)),
         contentPadding = PaddingValues(18.dp),
@@ -122,6 +139,17 @@ fun EarthquakeScreen() {
                             val y = top + h * i / 4f
                             drawLine(Color(0xFFD2E2EC), androidx.compose.ui.geometry.Offset(left, y), androidx.compose.ui.geometry.Offset(left + w, y), 1f)
                         }
+                        landPolygons.forEach { ring ->
+                            val path = Path()
+                            ring.forEachIndexed { index, point ->
+                                val x = left + ((point.first + 180.0) / 360.0 * w).toFloat()
+                                val y = top + ((90.0 - point.second) / 180.0 * h).toFloat()
+                                if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                            }
+                            path.close()
+                            drawPath(path, Color(0xFFD9E8D8))
+                            drawPath(path, Color(0xFFB7CDBB), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.6f))
+                        }
                         events.forEach { event ->
                             val x = left + ((event.longitude + 180.0) / 360.0 * w).toFloat()
                             val y = top + ((90.0 - event.latitude) / 180.0 * h).toFloat()
@@ -130,7 +158,7 @@ fun EarthquakeScreen() {
                             drawCircle(Color(0xFFD92D49), radius, androidx.compose.ui.geometry.Offset(x, y))
                         }
                     }
-                    Text("লাল বিন্দু = রিপোর্ট হওয়া ভূমিকম্প; এটি সরল বিশ্ব-স্থানাঙ্ক প্লট, নেভিগেশনাল বেসম্যাপ নয়।", color = Color(0xFF64758B), fontSize = 10.sp)
+                    Text("লাল বিন্দু = রিপোর্ট হওয়া ভূমিকম্প; এটি Natural Earth-এর সরলীকৃত বিশ্বভূমি সীমানার ওপর রিপোর্টের অবস্থান।", color = Color(0xFF64758B), fontSize = 10.sp)
                 }
             }
         }
