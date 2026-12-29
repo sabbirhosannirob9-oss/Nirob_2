@@ -86,7 +86,7 @@ class MainActivity : ComponentActivity() {
             var selectedTab by remember { mutableStateOf(AppTab.HOME) }
 
             BackHandler(enabled = selectedTab != AppTab.HOME && onboardingDone == true && !showSplash) {
-                selectedTab = AppTab.HOME
+                selectedTab = if (selectedTab == AppTab.MAP) AppTab.WEATHER else AppTab.HOME
             }
 
             LaunchedEffect(Unit) {
