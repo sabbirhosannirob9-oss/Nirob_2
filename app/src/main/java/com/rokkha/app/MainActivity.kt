@@ -126,6 +126,7 @@ class MainActivity : ComponentActivity() {
                                             AppTab.HOME -> Icons.Default.Home
                                             AppTab.WEATHER -> Icons.Default.Cloud
                                             AppTab.EARTHQUAKE -> Icons.Default.Public
+                                            AppTab.MAP -> Icons.Default.Public
                                             AppTab.CONTACTS -> Icons.Default.Contacts
                                             AppTab.SOS -> Icons.Default.Emergency
                                         }
