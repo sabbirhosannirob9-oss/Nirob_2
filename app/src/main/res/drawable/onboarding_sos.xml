@@ -1,19 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vector illustration: protected person silhouette and emergency SOS signal. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="360dp" android:height="440dp" android:viewportWidth="360" android:viewportHeight="440">
-    <path android:fillColor="#07152D" android:pathData="M0,0h360v440h-360z"/>
-    <path android:fillColor="#172B4C" android:pathData="M0,220 C70,165 120,210 180,170 C240,130 300,170 360,120 L360,440 L0,440Z"/>
-    <path android:fillColor="#09233C" android:strokeColor="#00DDEB" android:strokeWidth="7" android:pathData="M180,35 L290,78 L280,235 C270,300 220,345 180,365 C140,345 90,300 80,235 L70,78Z"/>
-    <path android:fillColor="#123C5B" android:pathData="M180,55 L270,90 L260,230 C250,285 215,320 180,340 C145,320 110,285 100,230 L90,90Z"/>
-    <path android:fillColor="#0A1428" android:pathData="M180,125 m-30,0 a30,30 0,1 0,60 0 a30,30 0,1 0,-60 0"/>
-    <path android:fillColor="#061326" android:pathData="M120,270 C125,205 145,175 180,175 C215,175 235,205 240,270 L255,330 L105,330Z"/>
-    <path android:fillColor="#00DDEB" android:pathData="M145,200 L180,220 L215,200 L205,275 L155,275Z"/>
-    <path android:fillColor="#FF304E" android:pathData="M180,275 m-62,0 a62,62 0,1 0,124 0 a62,62 0,1 0,-124 0"/>
-    <path android:fillColor="#FF536A" android:pathData="M180,275 m-49,0 a49,49 0,1 0,98 0 a49,49 0,1 0,-98 0"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M148,267 L212,267 L212,282 L148,282Z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M165,250 L195,250 L195,299 L165,299Z"/>
-    <path android:fillColor="#00DDEB" android:pathData="M25,265 C0,280 0,310 25,325 L34,315 C16,305 16,290 34,275Z"/>
-    <path android:fillColor="#00DDEB" android:pathData="M335,265 C360,280 360,310 335,325 L326,315 C344,305 344,290 326,275Z"/>
-    <path android:fillColor="#0C2A49" android:pathData="M0,365 L360,365 L360,440 L0,440Z"/>
+ android:width="360dp" android:height="260dp" android:viewportWidth="360" android:viewportHeight="260">
+ <path android:fillColor="#FCEEF2" android:pathData="M0,0h360v260h-360z"/>
+ <circle android:fillColor="#F8D4DD" android:cx="180" android:cy="124" android:radius="96"/>
+ <path android:fillColor="#FFFFFF" android:pathData="M180,28 C209,28 232,51 232,80 C232,119 180,178 180,178 C180,178 128,119 128,80 C128,51 151,28 180,28Z"/>
+ <path android:fillColor="#E53950" android:pathData="M180,47 C199,47 214,62 214,81 C214,100 199,115 180,115 C161,115 146,100 146,81 C146,62 161,47 180,47Z"/>
+ <path android:fillColor="#FFFFFF" android:pathData="M174,60 L186,60 L186,76 L202,76 L202,87 L186,87 L186,103 L174,103 L174,87 L158,87 L158,76 L174,76Z"/>
+ <path android:fillColor="#4B83B8" android:pathData="M64,183 C64,172 73,163 84,163 L276,163 C287,163 296,172 296,183 L296,213 L64,213Z"/>
+ <path android:fillColor="#F4B183" android:pathData="M91,163 L91,145 C91,136 98,129 107,129 L253,129 C262,129 269,136 269,145 L269,163Z"/>
+ <path android:fillColor="#FFFFFF" android:pathData="M113,147 L247,147 L247,155 L113,155Z"/>
+ <path android:fillColor="#F5C16C" android:pathData="M158,186 L202,186 L202,193 L158,193Z"/>
 </vector>
