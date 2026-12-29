@@ -5,6 +5,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.Manifest
+import android.content.pm.PackageManager
 import android.content.Context
 import android.content.Intent
 import android.hardware.Sensor
@@ -14,6 +16,8 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import com.rokkha.app.R
 import com.rokkha.app.ui.alarm.QuakeAlarmActivity
 import kotlin.math.abs
@@ -37,8 +41,9 @@ class ProtectionService : Service(), SensorEventListener {
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
         accelerometer?.let {
-            sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
-        }
+            val registered = sensorManager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
+            if (!registered) updateOngoingStatus("সেন্সর চালু করা যায়নি")
+        } ?: updateOngoingStatus("এই ফোনে অ্যাক্সিলেরোমিটার নেই")
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int = START_STICKY
@@ -85,7 +90,15 @@ class ProtectionService : Service(), SensorEventListener {
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()
-        getSystemService(NotificationManager::class.java).notify(ALERT_NOTIFICATION_ID, notification)
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        ) {
+            try {
+                NotificationManagerCompat.from(this).notify(ALERT_NOTIFICATION_ID, notification)
+            } catch (_: SecurityException) {
+                // Keep monitoring even when the user has denied alert notifications.
+            }
+        }
     }
 
     private fun buildOngoingNotification(): Notification {
@@ -108,6 +121,21 @@ class ProtectionService : Service(), SensorEventListener {
             .build()
     }
 
+    private fun updateOngoingStatus(message: String) {
+        val notification = NotificationCompat.Builder(this, STATUS_CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle("রক্ষা সক্রিয়")
+            .setContentText(message)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .build()
+        try {
+            NotificationManagerCompat.from(this).notify(ONGOING_NOTIFICATION_ID, notification)
+        } catch (_: SecurityException) { }
+    }
+
     private fun createChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(NotificationManager::class.java)
@@ -115,9 +143,9 @@ class ProtectionService : Service(), SensorEventListener {
             NotificationChannel(
                 STATUS_CHANNEL_ID,
                 "সুরক্ষা সেবা",
-                NotificationManager.IMPORTANCE_MIN
+                NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "ব্যাকগ্রাউন্ড সুরক্ষা সেবা সচল রাখার Android আবশ্যক নোটিফিকেশন"
+                description = "ব্যাকগ্রাউন্ড সুরক্ষা পর্যবেক্ষণ সচল রাখার Android আবশ্যক নোটিফিকেশন"
                 setShowBadge(false)
             }
         )
