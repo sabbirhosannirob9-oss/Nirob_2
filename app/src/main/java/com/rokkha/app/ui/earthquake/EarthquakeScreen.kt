@@ -1,5 +1,6 @@
 package com.rokkha.app.ui.earthquake
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -29,7 +30,7 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
-private data class QuakeEvent(val id: String, val place: String, val magnitude: Double, val depthKm: Double, val time: Long, val url: String)
+private data class QuakeEvent(val id: String, val place: String, val magnitude: Double, val depthKm: Double, val latitude: Double, val longitude: Double, val time: Long, val url: String)
 
 @Composable
 fun EarthquakeScreen() {
@@ -59,6 +60,8 @@ fun EarthquakeScreen() {
                             place = props["place"]?.jsonPrimitive?.content ?: "অজানা স্থান",
                             magnitude = props["mag"]?.jsonPrimitive?.doubleOrNull ?: 0.0,
                             depthKm = geo?.getOrNull(2)?.jsonPrimitive?.doubleOrNull ?: 0.0,
+                            longitude = geo?.getOrNull(0)?.jsonPrimitive?.doubleOrNull ?: 0.0,
+                            latitude = geo?.getOrNull(1)?.jsonPrimitive?.doubleOrNull ?: 0.0,
                             time = props["time"]?.jsonPrimitive?.longOrNull ?: 0L,
                             url = props["url"]?.jsonPrimitive?.content ?: "https://earthquake.usgs.gov/"
                         )
@@ -73,7 +76,7 @@ fun EarthquakeScreen() {
         loading = false
     }
 
-    LaunchedEffect(Unit) { load() }
+    LaunchedEffect(Unit) { while (true) { load(); kotlinx.coroutines.delay(60_000) } }
     LazyColumn(
         Modifier.fillMaxSize().background(Color(0xFFF6F9FD)),
         contentPadding = PaddingValues(18.dp),
@@ -103,6 +106,35 @@ fun EarthquakeScreen() {
                 }
             }
         }
+
+        item {
+            Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFEAF4FB)), shape = RoundedCornerShape(18.dp)) {
+                Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                    Text("বিশ্ব ভূমিকম্প মানচিত্র", color = Color(0xFF172B43), fontWeight = FontWeight.Bold)
+                    Text("গত ২৪ ঘণ্টার USGS রিপোর্ট · প্রতি ১ মিনিটে আপডেট", color = Color(0xFF64758B), fontSize = 11.sp)
+                    Canvas(Modifier.fillMaxWidth().height(190.dp).padding(top = 8.dp)) {
+                        val left = 8f; val top = 8f; val w = size.width - 16f; val h = size.height - 16f
+                        for (i in 0..6) {
+                            val x = left + w * i / 6f
+                            drawLine(Color(0xFFD2E2EC), androidx.compose.ui.geometry.Offset(x, top), androidx.compose.ui.geometry.Offset(x, top + h), 1f)
+                        }
+                        for (i in 0..4) {
+                            val y = top + h * i / 4f
+                            drawLine(Color(0xFFD2E2EC), androidx.compose.ui.geometry.Offset(left, y), androidx.compose.ui.geometry.Offset(left + w, y), 1f)
+                        }
+                        events.forEach { event ->
+                            val x = left + ((event.longitude + 180.0) / 360.0 * w).toFloat()
+                            val y = top + ((90.0 - event.latitude) / 180.0 * h).toFloat()
+                            val radius = 3f + event.magnitude.toFloat().coerceIn(0f, 8f) * 1.1f
+                            drawCircle(Color(0xFFE34F55).copy(alpha = 0.18f), radius * 2.2f, androidx.compose.ui.geometry.Offset(x, y))
+                            drawCircle(Color(0xFFD92D49), radius, androidx.compose.ui.geometry.Offset(x, y))
+                        }
+                    }
+                    Text("লাল বিন্দু = রিপোর্ট হওয়া ভূমিকম্প; এটি সরল বিশ্ব-স্থানাঙ্ক প্লট, নেভিগেশনাল বেসম্যাপ নয়।", color = Color(0xFF64758B), fontSize = 10.sp)
+                }
+            }
+        }
+
         if (error.isNotBlank()) item { Text(error, color = Color(0xFFB42318)) }
         if (!loading && events.isEmpty() && error.isBlank()) item { Text("এই সময়সীমায় কোনো রিপোর্ট পাওয়া যায়নি।", color = Color(0xFF64758B)) }
         items(events, key = { it.id }) { event ->
