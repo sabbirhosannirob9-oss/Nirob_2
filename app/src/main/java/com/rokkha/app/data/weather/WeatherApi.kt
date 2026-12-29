@@ -12,7 +12,7 @@ interface WeatherApi {
         @Query("current") current: String = "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m",
         @Query("hourly") hourly: String = "temperature_2m,precipitation_probability,precipitation,wind_speed_10m",
         @Query("daily") daily: String = "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code",
-        @Query("forecast_days") forecastDays: Int = 2,
+        @Query("forecast_days") forecastDays: Int = 7,
         @Query("wind_speed_unit") windSpeedUnit: String = "kmh",
         @Query("timezone") timezone: String = "auto"
     ): WeatherResponse
