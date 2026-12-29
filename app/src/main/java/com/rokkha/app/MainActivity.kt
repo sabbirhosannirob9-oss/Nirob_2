@@ -116,8 +116,11 @@ class MainActivity : ComponentActivity() {
 }
 
 object RokkhaColors {
-    val Background = Color(0xFF041326)
-    val Panel = Color(0xFF09233D)
-    val Cyan = Color(0xFF00E5E0)
-    val White = Color(0xFFF4FAFF)
+    val Background = Color(0xFFF6F9FD)
+    val Panel = Color(0xFFFFFFFF)
+    val Primary = Color(0xFF078A83)
+    val Cyan = Color(0xFF078A83)
+    val Text = Color(0xFF172B43)
+    val Muted = Color(0xFF64758B)
+    val White = Color(0xFF172B43)
 }
