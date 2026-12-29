@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector illustration: phone vibration signal and cracked ground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="440dp" android:viewportWidth="360" android:viewportHeight="440">
+    <path android:fillColor="#07152D" android:pathData="M0,0h360v440h-360z"/>
+    <path android:fillColor="#152A49" android:pathData="M0,0h360v250h-360z"/>
+    <path android:fillColor="#203A5C" android:pathData="M0,260 L55,220 L110,250 L160,215 L220,260 L280,225 L360,260 L360,440 L0,440Z"/>
+    <path android:fillColor="#0B1A30" android:pathData="M0,325 L65,290 L120,330 L175,285 L240,335 L300,290 L360,320 L360,440 L0,440Z"/>
+    <path android:fillColor="#00DCEB" android:pathData="M38,120 C-2,160 -2,215 38,250 L48,240 C18,208 18,168 48,132Z"/>
+    <path android:fillColor="#00DCEB" android:pathData="M322,120 C362,160 362,215 322,250 L312,240 C342,208 342,168 312,132Z"/>
+    <path android:fillColor="#FF3655" android:pathData="M65,95 C8,155 8,225 65,282 L74,272 C24,220 24,160 74,105Z"/>
+    <path android:fillColor="#FF3655" android:pathData="M295,95 C352,155 352,225 295,282 L286,272 C336,220 336,160 286,105Z"/>
+    <path android:fillColor="#071326" android:strokeColor="#00DDEB" android:strokeWidth="5" android:pathData="M120,65 Q180,48 240,65 L230,330 Q180,350 130,330Z"/>
+    <path android:fillColor="#101E36" android:pathData="M133,82 L227,82 L219,312 L141,312Z"/>
+    <path android:fillColor="#FF3655" android:pathData="M145,200 L160,200 L171,165 L185,245 L198,180 L209,200 L220,200 L220,211 L191,211 L185,227 L172,194 L164,214 L145,214Z"/>
+    <path android:fillColor="#FF3655" android:pathData="M0,380 L80,350 L110,390 L145,355 L185,405 L220,365 L265,400 L310,360 L360,390 L360,440 L0,440Z"/>
+    <path android:fillColor="#00DDEB" android:pathData="M70,420 L110,385 L130,410 L155,380 L185,420Z"/>
+</vector>
