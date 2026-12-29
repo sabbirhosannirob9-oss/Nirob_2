@@ -1,4 +1,5 @@
-// Branded splash screen using the same icon resource as the launcher.
+// Branded splash screen. Use a plain VectorDrawable here: AdaptiveIconDrawable is not
+// supported by Compose painterResource on older Android versions (including Android 10).
 package com.rokkha.app.ui.splash
 
 import androidx.compose.foundation.Image
@@ -27,11 +28,18 @@ fun SplashScreen() {
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Image(
-                painter = painterResource(R.mipmap.ic_launcher),
-                contentDescription = "রক্ষা অ্যাপের আইকন",
-                modifier = Modifier.size(154.dp).shadow(24.dp, RoundedCornerShape(34.dp))
-            )
+            Box(
+                modifier = Modifier.size(154.dp)
+                    .shadow(24.dp, RoundedCornerShape(34.dp))
+                    .background(Color(0xFF0B2540), RoundedCornerShape(34.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                    contentDescription = "রক্ষা অ্যাপের প্রতীক",
+                    modifier = Modifier.fillMaxSize().padding(8.dp)
+                )
+            }
             Spacer(Modifier.height(18.dp))
             Text("রক্ষা", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(6.dp))
