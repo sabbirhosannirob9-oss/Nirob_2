@@ -1,4 +1,4 @@
-// Periodically refreshes the forecast and stores the latest response only in the on-device Room cache.
+// Periodically refreshes forecast, caches it locally, and posts only new risk alerts.
 package com.rokkha.app.service
 
 import android.content.Context
@@ -14,6 +14,7 @@ import com.rokkha.app.data.db.AppDatabase
 import com.rokkha.app.data.db.WeatherCacheEntity
 import com.rokkha.app.data.weather.WeatherRepository
 import com.rokkha.app.data.weather.WeatherResult
+import com.rokkha.app.domain.RiskRules
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import java.util.concurrent.TimeUnit
@@ -42,12 +43,13 @@ class WeatherWorker(
                             cachedAtEpochMillis = System.currentTimeMillis()
                         )
                     )
+                    WeatherRiskNotifier.notifyIfNeeded(
+                        applicationContext,
+                        RiskRules.evaluate(result.forecast)
+                    )
                     Result.success()
                 }
-                is WeatherResult.Failure -> {
-                    // Let WorkManager retry temporary API/network failures with backoff.
-                    Result.retry()
-                }
+                is WeatherResult.Failure -> Result.retry()
             }
         } catch (_: Exception) {
             Result.retry()
@@ -59,19 +61,17 @@ class WeatherWorker(
         const val KEY_LONGITUDE = "weather_longitude"
         private const val UNIQUE_WORK_NAME = "rokkha_periodic_weather_refresh"
 
-        /** Schedule after the user has granted location permission and a location is available. */
+        /** Schedule after location permission is granted and a usable location is available. */
         fun schedule(context: Context, latitude: Double, longitude: Double) {
             if (!latitude.isFinite() || !longitude.isFinite() ||
                 latitude !in -90.0..90.0 || longitude !in -180.0..180.0
             ) return
 
             val request = PeriodicWorkRequestBuilder<WeatherWorker>(3, TimeUnit.HOURS)
-                .setInputData(
-                    workDataOf(
-                        KEY_LATITUDE to latitude,
-                        KEY_LONGITUDE to longitude
-                    )
-                )
+                .setInputData(workDataOf(
+                    KEY_LATITUDE to latitude,
+                    KEY_LONGITUDE to longitude
+                ))
                 .setConstraints(
                     Constraints.Builder()
                         .setRequiredNetworkType(NetworkType.CONNECTED)
