@@ -37,7 +37,7 @@ private data class OnboardingPage(
 fun OnboardingScreen(onFinish: () -> Unit) {
     val pages = listOf(
         OnboardingPage("পরিবারের নিরাপত্তা, একসাথে", "প্রয়োজনীয় সতর্কতা ও প্রস্তুতির তথ্য হাতের কাছেই রাখুন।", R.drawable.onboarding_weather, "সুরক্ষার প্রতীকের নিচে একসঙ্গে থাকা পরিবার"),
-        OnboardingPage("ঝুঁকি সম্পর্কে আগে জানুন", "আবহাওয়ার ঝুঁকি দেখুন এবং ফোনের সেন্সরে অস্বাভাবিক কম্পন শনাক্ত হলে সতর্কতা পান।", R.drawable.onboarding_quake, "জরুরি সতর্কতা ও কম্পনের প্রতীক"),
+        OnboardingPage("ঝুঁকি সম্পর্কে আগে জানুন", "জেলার আবহাওয়া, বৃষ্টির রাডার ও বিশ্বজুড়ে রিপোর্ট হওয়া ভূমিকম্প পর্যবেক্ষণ করুন।", R.drawable.onboarding_quake, "জরুরি সতর্কতা ও কম্পনের প্রতীক"),
         OnboardingPage("বিপদে দ্রুত SOS পাঠান", "আপনার অবস্থানসহ জরুরি বার্তা তৈরি করুন। পাঠানোর আগে বার্তাটি আপনি নিজেই পাঠাবেন।", R.drawable.onboarding_sos, "SOS ও জরুরি সহায়তার চিত্র")
     )
     val pagerState = rememberPagerState(pageCount = { pages.size })
