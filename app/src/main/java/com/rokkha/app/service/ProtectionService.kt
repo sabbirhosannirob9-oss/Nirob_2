@@ -179,13 +179,19 @@ class ProtectionService : Service(), SensorEventListener {
         private const val AVERAGE_SAMPLES = 8
         private const val THRESHOLD = 0.3f
         private const val REQUIRED_DURATION_MS = 1_500L
+        const val PREFERENCES_NAME = "rokkha_protection_state"
+        const val PREF_PROTECTION_ENABLED = "protection_enabled"
 
         fun start(context: Context) {
+            context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+                .edit().putBoolean(PREF_PROTECTION_ENABLED, true).apply()
             val intent = Intent(context, ProtectionService::class.java)
             androidx.core.content.ContextCompat.startForegroundService(context, intent)
         }
 
         fun stop(context: Context) {
+            context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+                .edit().putBoolean(PREF_PROTECTION_ENABLED, false).apply()
             context.stopService(Intent(context, ProtectionService::class.java))
         }
     }
