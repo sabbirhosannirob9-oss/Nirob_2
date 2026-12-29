@@ -25,6 +25,7 @@ import androidx.core.content.ContextCompat
 import com.rokkha.app.data.db.AppDatabase
 import com.rokkha.app.domain.SosSender
 import com.rokkha.app.util.LocationHelper
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -40,10 +41,11 @@ fun SosScreen(onBack: () -> Unit, onManageContacts: () -> Unit) {
     var status by remember { mutableStateOf("জরুরি প্রয়োজনে SOS চাপুন। ১৫ সেকেন্ডের মধ্যে বাতিল করা যাবে।") }
     var pendingPermission by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    var countdownJob by remember { mutableStateOf<Job?>(null) }
 
     fun startCountdown() {
         if (busy || countdown > 0) return
-        scope.launch {
+        countdownJob = scope.launch {
             val contacts = database.contactDao().getAll()
             if (contacts.isEmpty()) {
                 status = "আগে অন্তত একটি জরুরি যোগাযোগ নম্বর যোগ করুন।"
@@ -129,7 +131,7 @@ fun SosScreen(onBack: () -> Unit, onManageContacts: () -> Unit) {
         Spacer(Modifier.height(18.dp))
         if (countdown > 0) {
             OutlinedButton(
-                onClick = { countdown = 0; busy = false; status = "SOS বাতিল করা হয়েছে।" },
+                onClick = { countdownJob?.cancel(); countdownJob = null; countdown = 0; busy = false; status = "SOS বাতিল করা হয়েছে।" },
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
             ) { Text("বাতিল করুন") }
         }
