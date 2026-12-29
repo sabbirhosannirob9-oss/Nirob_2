@@ -78,7 +78,7 @@ fun HomeScreen(onOpenSos: () -> Unit = {}) {
         )
         FeatureCard(
             title = "কম্পন শনাক্তকরণ",
-            description = "অ্যাপ খোলা থাকলে ফোনের অ্যাক্সিলেরোমিটারের অস্বাভাবিক নড়াচড়া পর্যবেক্ষণ।",
+            description = "সুরক্ষা চালু থাকলে ব্যাকগ্রাউন্ডেও ফোনের অ্যাক্সিলেরোমিটারের অস্বাভাবিক নড়াচড়া পর্যবেক্ষণ।",
             note = "ফোনের নড়াচড়া ভূমিকম্পের নিশ্চিত প্রমাণ নয়",
             icon = { Icon(Icons.Filled.Sensors, null, tint = Color(0xFFFF657A), modifier = Modifier.size(28.dp)) }
         )
