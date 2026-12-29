@@ -22,7 +22,9 @@ data class CurrentWeather(
     @SerialName("is_day") val isDay: Int? = null,
     @SerialName("precipitation") val precipitationMm: Double? = null,
     @SerialName("weather_code") val weatherCode: Int? = null,
-    @SerialName("wind_speed_10m") val windSpeedKmh: Double? = null
+    @SerialName("wind_speed_10m") val windSpeedKmh: Double? = null,
+    @SerialName("surface_pressure") val pressureHpa: Double? = null,
+    @SerialName("uv_index") val uvIndex: Double? = null
 )
 
 @Serializable
@@ -41,5 +43,8 @@ data class DailyWeather(
     @SerialName("temperature_2m_min") val temperatureMinC: List<Double?> = emptyList(),
     @SerialName("precipitation_sum") val precipitationSumMm: List<Double?> = emptyList(),
     @SerialName("wind_speed_10m_max") val windSpeedMaxKmh: List<Double?> = emptyList(),
-    @SerialName("weather_code") val weatherCode: List<Int?> = emptyList()
+    @SerialName("weather_code") val weatherCode: List<Int?> = emptyList(),
+    val sunrise: List<String> = emptyList(),
+    val sunset: List<String> = emptyList(),
+    @SerialName("uv_index_max") val uvIndexMax: List<Double?> = emptyList()
 )
