@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Brand colors for the Rokkha launcher icon. -->
 <resources>
-    <color name="rokkha_night">#061326</color>
-    <color name="rokkha_teal">#00E5D4</color>
-    <color name="rokkha_red">#FF3048</color>
-    <color name="rokkha_white">#F4FCFF</color>
+    <color name="rokkha_night">#E8F6F5</color>
+    <color name="rokkha_teal">#078A83</color>
+    <color name="rokkha_red">#E53950</color>
+    <color name="rokkha_white">#FFFFFF</color>
 </resources>
