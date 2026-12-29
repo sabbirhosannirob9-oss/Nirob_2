@@ -2,6 +2,7 @@ package com.rokkha.app.ui.onboarding
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -9,7 +10,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -79,7 +79,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 modifier = Modifier
                     .clip(RoundedCornerShape(20.dp))
                     .background(Color(0xFF10243A))
-                    .clickableNoRipple { onFinish() }
+                    .clickable { onFinish() }
                     .padding(horizontal = 14.dp, vertical = 8.dp)
             )
         }
@@ -173,6 +173,3 @@ fun OnboardingScreen(onFinish: () -> Unit) {
     }
 }
 
-@Composable
-private fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier =
-    androidx.compose.foundation.clickable(onClick = onClick)
