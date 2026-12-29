@@ -31,6 +31,7 @@ import com.rokkha.app.service.WeatherWorker
 import com.rokkha.app.ui.contacts.ContactsScreen
 import com.rokkha.app.ui.earthquake.EarthquakeScreen
 import com.rokkha.app.ui.home.HomeScreen
+import com.rokkha.app.ui.map.LiveMapScreen
 import com.rokkha.app.ui.onboarding.OnboardingScreen
 import com.rokkha.app.ui.sos.SosScreen
 import com.rokkha.app.ui.splash.SplashScreen
@@ -44,7 +45,7 @@ private val ComponentActivity.dataStore by preferencesDataStore(name = "rokkha_s
 private val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
 
 private enum class AppTab(val label: String) {
-    HOME("হোম"), WEATHER("আবহাওয়া"), EARTHQUAKE("ভূমিকম্প"), CONTACTS("যোগাযোগ"), SOS("SOS")
+    HOME("হোম"), WEATHER("আবহাওয়া"), EARTHQUAKE("ভূমিকম্প"), CONTACTS("যোগাযোগ"), SOS("SOS"), MAP("মানচিত্র")
 }
 
 class MainActivity : ComponentActivity() {
@@ -120,7 +121,7 @@ class MainActivity : ComponentActivity() {
                             containerColor = RokkhaColors.Background,
                             bottomBar = {
                                 NavigationBar(containerColor = Color.White) {
-                                    AppTab.entries.forEach { tab ->
+                                    AppTab.entries.filter { it != AppTab.MAP }.forEach { tab ->
                                         val icon = when (tab) {
                                             AppTab.HOME -> Icons.Default.Home
                                             AppTab.WEATHER -> Icons.Default.Cloud
@@ -154,9 +155,10 @@ class MainActivity : ComponentActivity() {
                                             onOpenEarthquake = { selectedTab = AppTab.EARTHQUAKE },
                                             onOpenContacts = { selectedTab = AppTab.CONTACTS }
                                         )
-                                        AppTab.WEATHER -> WeatherScreen()
+                                        AppTab.WEATHER -> WeatherScreen(onOpenMap = { selectedTab = AppTab.MAP })
                                         AppTab.EARTHQUAKE -> EarthquakeScreen()
                                         AppTab.CONTACTS -> ContactsScreen()
+                                        AppTab.MAP -> LiveMapScreen()
                                         AppTab.SOS -> SosScreen(
                                             onBack = { selectedTab = AppTab.HOME },
                                             onManageContacts = { selectedTab = AppTab.CONTACTS }
