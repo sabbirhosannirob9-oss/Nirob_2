@@ -7,31 +7,30 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.rokkha.app.R
 
 @Composable
 fun SplashScreen() {
-    Box(
-        Modifier.fillMaxSize().background(Color(0xFFF6F9FD)),
-        contentAlignment = Alignment.Center
-    ) {
+    Box(Modifier.fillMaxSize().background(Color(0xFFF5FAFF)), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().fillMaxHeight(0.48f).align(Alignment.TopCenter)
+            .background(Brush.verticalGradient(listOf(Color(0xFFDDF7F1), Color(0xFFF5FAFF)))))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(
-                Modifier.size(66.dp).background(Color(0xFFE2F5F3), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Box(Modifier.size(22.dp).background(Color(0xFF078A83), CircleShape))
-            }
-            Spacer(Modifier.height(20.dp))
-            Text("রক্ষা", color = Color(0xFF172B43), fontSize = 38.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(7.dp))
-            Text("নিরাপদ থাকুন, প্রস্তুত থাকুন", color = Color(0xFF64758B), fontSize = 15.sp)
-            Spacer(Modifier.height(34.dp))
-            Box(Modifier.width(112.dp).height(4.dp).background(Color(0xFFDDE7EF), CircleShape)) {
-                Box(Modifier.fillMaxWidth(0.45f).fillMaxHeight().background(Color(0xFF078A83), CircleShape))
+            Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.size(124.dp))
+            Spacer(Modifier.height(18.dp))
+            Text("রক্ষা", color = Color(0xFF15324B), fontSize = 38.sp, fontWeight = FontWeight.ExtraBold)
+            Spacer(Modifier.height(6.dp))
+            Text("বাংলাদেশ দুর্যোগ ও ভূমিকম্প পর্যবেক্ষণ", color = Color(0xFF58748A), fontSize = 14.sp)
+            Spacer(Modifier.height(30.dp))
+            Box(Modifier.width(112.dp).height(5.dp).clip(CircleShape).background(Color(0xFFD9E8EE))) {
+                Box(Modifier.fillMaxWidth(0.58f).fillMaxHeight().clip(CircleShape).background(Color(0xFF078A83)))
             }
         }
     }
