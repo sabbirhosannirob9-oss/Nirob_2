@@ -1,52 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Rokkha adaptive launcher foreground: protective shield, Bangladesh mark and alert point. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <path
-        android:fillColor="#001B32"
-        android:fillAlpha="0"
-        android:pathData="M0,0h108v108h-108z" />
-
-    <path
-        android:fillColor="#0B2540"
-        android:strokeColor="#00E5D4"
-        android:strokeWidth="3"
-        android:strokeLineJoin="round"
-        android:pathData="M54,18 L83,29 L82,56 C81,73 69,85 54,92 C39,85 27,73 26,56 L25,29 Z" />
-
-    <path
-        android:fillColor="#102F4D"
-        android:strokeColor="#72FFF1"
-        android:strokeWidth="1.2"
-        android:pathData="M54,23 L78,32 L77,55 C76,69 66,79 54,85 C42,79 32,69 31,55 L30,32 Z" />
-
-    <!-- Simplified Bangladesh silhouette, kept inside the adaptive-icon safe area. -->
-    <path
-        android:fillColor="#EAFBFF"
-        android:pathData="M42,35 L47,32 L51,35 L55,34 L58,38 L64,38 L68,42 L65,46 L69,49 L66,54 L68,59 L64,63 L62,70 L58,74 L55,70 L52,73 L49,68 L45,67 L43,62 L39,60 L41,55 L37,52 L40,47 L37,43 L41,40 Z" />
-
-    <path
-        android:fillColor="#FF3048"
-        android:pathData="M54,47 m-5,0 a5,5 0,1 0,10 0 a5,5 0,1 0,-10 0" />
-    <path
-        android:fillColor="#FFF4F5"
-        android:pathData="M54,47 m-2,0 a2,2 0,1 0,4 0 a2,2 0,1 0,-4 0" />
-
-    <!-- Small orbit accents. -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#00E5D4"
-        android:strokeWidth="1.8"
-        android:strokeLineCap="round"
-        android:pathData="M24,68 C31,82 43,88 54,89" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#00E5D4"
-        android:strokeWidth="1.8"
-        android:strokeLineCap="round"
-        android:pathData="M84,39 C80,29 72,23 64,21" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M0,0h108v108h-108z"/>
+    <path android:fillColor="#DDF8F1" android:pathData="M54,8 C67,17 80,19 94,22 L91,59 C88,79 72,94 54,101 C36,94 20,79 17,59 L14,22 C28,19 41,17 54,8Z"/>
+    <path android:fillColor="#087F70" android:pathData="M54,15 C66,22 77,24 86,27 L83,58 C81,73 68,86 54,93 C40,86 27,73 25,58 L22,27 C31,24 42,22 54,15Z"/>
+    <path android:fillColor="#F5FFFC" android:pathData="M43,35 L50,30 L56,34 L63,32 L69,40 L66,47 L72,53 L67,59 L68,67 L60,72 L56,81 L50,74 L44,76 L41,68 L35,64 L38,57 L33,51 L39,45 L36,40Z"/>
+    <path android:fillColor="#E53950" android:pathData="M54,49 m-7,0 a7,7 0,1 0,14 0 a7,7 0,1 0,-14 0"/>
+    <path android:fillColor="#FFD166" android:pathData="M54,8 L58,17 L54,23 L50,17Z"/>
+    <path android:fillColor="#36B7E8" android:pathData="M14,22 L22,27 L25,58 L17,59Z"/>
+    <path android:fillColor="#FFB347" android:pathData="M94,22 L86,27 L83,58 L91,59Z"/>
 </vector>
