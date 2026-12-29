@@ -8,9 +8,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.ContactEmergency
+import androidx.compose.material.icons.filled.Contacts
 import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material.icons.filled.Sos
+import androidx.compose.material.icons.filled.Emergency
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -73,13 +73,13 @@ fun HomeScreen() {
             title = "জরুরি SOS",
             description = "GPS অবস্থানসহ বার্তা তৈরি হবে; SMS অ্যাপে গিয়ে আপনাকেই Send চাপতে হবে।",
             note = "আপনার নিশ্চিতকরণ ছাড়া SMS পাঠানো হবে না",
-            icon = { Icon(Icons.Filled.Sos, null, tint = Color(0xFFFF405B), modifier = Modifier.size(28.dp)) }
+            icon = { Icon(Icons.Filled.Emergency, null, tint = Color(0xFFFF405B), modifier = Modifier.size(28.dp)) }
         )
         FeatureCard(
             title = "জরুরি যোগাযোগ",
             description = "সর্বোচ্চ ৫টি জরুরি নম্বর অগ্রাধিকার অনুযায়ী সংরক্ষণ করুন।",
             note = "তথ্য এই ফোনেই সংরক্ষিত থাকবে",
-            icon = { Icon(Icons.Filled.ContactEmergency, null, tint = RokkhaColors.Cyan, modifier = Modifier.size(28.dp)) }
+            icon = { Icon(Icons.Filled.Contacts, null, tint = RokkhaColors.Cyan, modifier = Modifier.size(28.dp)) }
         )
         Spacer(Modifier.height(10.dp))
         Text(
