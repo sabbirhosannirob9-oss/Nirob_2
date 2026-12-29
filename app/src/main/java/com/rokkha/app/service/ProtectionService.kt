@@ -82,7 +82,7 @@ class ProtectionService : Service(), SensorEventListener {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(this, ALERT_CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("রক্ষা: অস্বাভাবিক কম্পন শনাক্ত")
             .setContentText("এটি ভূমিকম্পের নিশ্চিত প্রমাণ নয়। সতর্কতা দেখতে চাপ দিন।")
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -110,7 +110,7 @@ class ProtectionService : Service(), SensorEventListener {
             )
         }
         return NotificationCompat.Builder(this, STATUS_CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("রক্ষা সক্রিয়")
             .setContentText("ব্যাকগ্রাউন্ড সুরক্ষা পর্যবেক্ষণ চলছে")
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
@@ -123,7 +123,7 @@ class ProtectionService : Service(), SensorEventListener {
 
     private fun updateOngoingStatus(message: String) {
         val notification = NotificationCompat.Builder(this, STATUS_CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("রক্ষা সক্রিয়")
             .setContentText(message)
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
