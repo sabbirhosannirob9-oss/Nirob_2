@@ -120,7 +120,6 @@ fun EarthquakeScreen() {
                     Text(SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault()).format(Date(event.time)),
                         color = Color(0xFF64758B), fontSize = 12.sp)
                     TextButton(onClick = {
-                        val context = androidx.compose.ui.platform.LocalContext.current
                         runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(event.url))) }
                     }) { Text("USGS-এ বিস্তারিত দেখুন") }
                 }
