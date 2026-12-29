@@ -1,6 +1,8 @@
 // Main entry: splash, first-run onboarding, and a temporary post-onboarding landing state.
 package com.rokkha.app
 
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -21,6 +23,7 @@ import com.rokkha.app.ui.home.HomeScreen
 import com.rokkha.app.ui.onboarding.OnboardingScreen
 import com.rokkha.app.ui.splash.SplashScreen
 import com.rokkha.app.ui.sos.SosScreen
+import com.rokkha.app.service.ProtectionStatusService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -29,6 +32,12 @@ private val ComponentActivity.dataStore by preferencesDataStore(name = "rokkha_s
 private val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
 
 class MainActivity : ComponentActivity() {
+    private fun startProtectionStatus() {
+        val intent = Intent(this, ProtectionStatusService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(intent)
+        else startService(intent)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
@@ -37,6 +46,7 @@ class MainActivity : ComponentActivity() {
             var showSos by remember { mutableStateOf(false) }
             LaunchedEffect(Unit) {
                 onboardingDone = dataStore.data.first()[ONBOARDING_DONE] ?: false
+                if (onboardingDone == true) startProtectionStatus()
                 delay(1250)
                 showSplash = false
             }
@@ -48,6 +58,7 @@ class MainActivity : ComponentActivity() {
                             lifecycleScope.launch {
                                 dataStore.edit { it[ONBOARDING_DONE] = true }
                                 onboardingDone = true
+                                startProtectionStatus()
                             }
                         })
                         else -> if (showSos) {
