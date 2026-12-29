@@ -1,4 +1,4 @@
-// Main entry: splash, onboarding, and quiet scheduled weather automation.
+// Main entry: splash, onboarding, and background protection startup.
 package com.rokkha.app
 
 import android.Manifest
@@ -19,6 +19,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.lifecycleScope
+import com.rokkha.app.service.ProtectionService
 import com.rokkha.app.service.WeatherWorker
 import com.rokkha.app.ui.home.HomeScreen
 import com.rokkha.app.ui.onboarding.OnboardingScreen
@@ -33,7 +34,10 @@ private val ComponentActivity.dataStore by preferencesDataStore(name = "rokkha_s
 private val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
 
 class MainActivity : ComponentActivity() {
-    private fun scheduleWeatherAutomation() {
+    private fun startProtectionAndScheduleWeather() {
+        // Started while the app is visible; Android then manages the foreground service lifecycle.
+        runCatching { ProtectionService.start(this) }
+
         val fineGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val coarseGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         if (!fineGranted && !coarseGranted) return
@@ -46,8 +50,8 @@ class MainActivity : ComponentActivity() {
     private val automationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) {
-        // Location controls weather scheduling; notification permission only controls visible alerts.
-        scheduleWeatherAutomation()
+        // Start the foreground service after the permission prompt returns while this Activity is visible.
+        startProtectionAndScheduleWeather()
     }
 
     private fun requestPermissionsForAutomation() {
@@ -65,7 +69,7 @@ class MainActivity : ComponentActivity() {
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
         if (locationGranted && notificationGranted) {
-            scheduleWeatherAutomation()
+            startProtectionAndScheduleWeather()
         } else {
             val missing = permissions.filter { permission ->
                 ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED
