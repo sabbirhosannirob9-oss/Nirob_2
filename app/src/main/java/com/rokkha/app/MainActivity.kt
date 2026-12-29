@@ -26,7 +26,6 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.lifecycleScope
-import com.rokkha.app.service.ProtectionService
 import com.rokkha.app.service.WeatherWorker
 import com.rokkha.app.ui.contacts.ContactsScreen
 import com.rokkha.app.ui.earthquake.EarthquakeScreen
@@ -50,8 +49,7 @@ private enum class AppTab(val label: String) {
 
 class MainActivity : ComponentActivity() {
     private fun startProtectionAndScheduleWeather() {
-        // Accelerometer movement is not earthquake evidence; legacy motion monitoring stays disabled.
-        runCatching { ProtectionService.stop(this) }
+        // Earthquake reports come from verified network feeds, not the phone accelerometer.
         val fineGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val coarseGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
         if (!fineGranted && !coarseGranted) return
