@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vector illustration: protected person silhouette and emergency SOS signal. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp" android:height="440dp" android:viewportWidth="360" android:viewportHeight="440">
+    <path android:fillColor="#07152D" android:pathData="M0,0h360v440h-360z"/>
+    <path android:fillColor="#172B4C" android:pathData="M0,220 C70,165 120,210 180,170 C240,130 300,170 360,120 L360,440 L0,440Z"/>
+    <path android:fillColor="#09233C" android:strokeColor="#00DDEB" android:strokeWidth="7" android:pathData="M180,35 L290,78 L280,235 C270,300 220,345 180,365 C140,345 90,300 80,235 L70,78Z"/>
+    <path android:fillColor="#123C5B" android:pathData="M180,55 L270,90 L260,230 C250,285 215,320 180,340 C145,320 110,285 100,230 L90,90Z"/>
+    <path android:fillColor="#0A1428" android:pathData="M180,125 m-30,0 a30,30 0,1 0,60 0 a30,30 0,1 0,-60 0"/>
+    <path android:fillColor="#061326" android:pathData="M120,270 C125,205 145,175 180,175 C215,175 235,205 240,270 L255,330 L105,330Z"/>
+    <path android:fillColor="#00DDEB" android:pathData="M145,200 L180,220 L215,200 L205,275 L155,275Z"/>
+    <path android:fillColor="#FF304E" android:pathData="M180,275 m-62,0 a62,62 0,1 0,124 0 a62,62 0,1 0,-124 0"/>
+    <path android:fillColor="#FF536A" android:pathData="M180,275 m-49,0 a49,49 0,1 0,98 0 a49,49 0,1 0,-98 0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M148,267 L212,267 L212,282 L148,282Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M165,250 L195,250 L195,299 L165,299Z"/>
+    <path android:fillColor="#00DDEB" android:pathData="M25,265 C0,280 0,310 25,325 L34,315 C16,305 16,290 34,275Z"/>
+    <path android:fillColor="#00DDEB" android:pathData="M335,265 C360,280 360,310 335,325 L326,315 C344,305 344,290 326,275Z"/>
+    <path android:fillColor="#0C2A49" android:pathData="M0,365 L360,365 L360,440 L0,440Z"/>
+</vector>
