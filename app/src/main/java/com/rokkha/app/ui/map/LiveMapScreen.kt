@@ -62,23 +62,18 @@ fun LiveMapScreen() {
                     val name = props["ADM2_EN"]?.jsonPrimitive?.content ?: return@mapNotNull null
                     val division = props["ADM1_EN"]?.jsonPrimitive?.content ?: ""
                     val coords = obj["geometry"]!!.jsonObject["coordinates"]!!.jsonArray
-                    val rings = mutableListOf<List<Pair<Double, Double>>>()
-                    fun collect(value: JsonElement) {
-                        if (value is JsonArray && value.firstOrNull() is JsonPrimitive) {
-                            if (value.size >= 2) {
-                                val lon = value[0].jsonPrimitive.doubleOrNull
-                                val lat = value[1].jsonPrimitive.doubleOrNull
-                                if (lon != null && lat != null) points.add(lon to lat)
-                            }
-                        } else if (value is JsonArray) value.forEach { collect(it) }
-                    }
-                    val points = mutableListOf<Pair<Double, Double>>()
-                    collect(coords)
-                    // Keep boundaries lightweight: simplify by sampling the source coordinate stream.
-                    val simplified = points.filterIndexed { index, _ -> index % 3 == 0 }
-                    if (simplified.size < 3) return@mapNotNull null
-                    rings.add(simplified)
-                    DistrictShape(name, division, rings, simplified.map { it.second }.average(), simplified.map { it.first }.average())
+                    val rings = coords.mapNotNull { polygon ->
+                        val outer = polygon.jsonArray.firstOrNull()?.jsonArray ?: return@mapNotNull null
+                        outer.mapNotNull { pair ->
+                            val p = pair.jsonArray
+                            val lon = p.getOrNull(0)?.jsonPrimitive?.doubleOrNull
+                            val lat = p.getOrNull(1)?.jsonPrimitive?.doubleOrNull
+                            if (lon != null && lat != null) lon to lat else null
+                        }.filterIndexed { index, _ -> index % 2 == 0 }
+                    }.filter { it.size >= 3 }
+                    val points = rings.flatten()
+                    if (points.isEmpty()) return@mapNotNull null
+                    DistrictShape(name, division, rings, points.map { it.second }.average(), points.map { it.first }.average())
                 }
             }.getOrElse { emptyList() }
         }
@@ -148,12 +143,14 @@ fun LiveMapScreen() {
                         val sy = size.height / (maxLat - minLat)
                         districts.forEachIndexed { index, district ->
                             val path = Path()
-                            district.rings.firstOrNull()?.forEachIndexed { i, point ->
-                                val x = ((point.first - minLon) * sx).toFloat()
-                                val y = (size.height - (point.second - minLat) * sy).toFloat()
-                                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                            district.rings.forEach { ring ->
+                                ring.forEachIndexed { i, point ->
+                                    val x = ((point.first - minLon) * sx).toFloat()
+                                    val y = (size.height - (point.second - minLat) * sy).toFloat()
+                                    if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                                }
+                                path.close()
                             }
-                            path.close()
                             val colors = listOf(Color(0xFFD9F2E7), Color(0xFFFFE7C2), Color(0xFFDDEBFF), Color(0xFFF8DDE5), Color(0xFFE8E1FF), Color(0xFFD8F1F5), Color(0xFFFFE9D8), Color(0xFFE4EFCB))
                             drawPath(path, colors[index % colors.size])
                             drawPath(path, Color.White, style = Stroke(width = 1.2f))
