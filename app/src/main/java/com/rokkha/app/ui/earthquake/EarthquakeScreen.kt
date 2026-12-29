@@ -18,6 +18,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import java.io.IOException
+import androidx.compose.ui.platform.LocalContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import kotlinx.serialization.json.*
@@ -34,6 +37,8 @@ fun EarthquakeScreen() {
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
     var refreshed by remember { mutableLongStateOf(0L) }
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     suspend fun load() {
         loading = true
@@ -43,7 +48,7 @@ fun EarthquakeScreen() {
                 val client = OkHttpClient.Builder().callTimeout(20, TimeUnit.SECONDS).build()
                 val request = Request.Builder().url("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson").build()
                 client.newCall(request).execute().use { response ->
-                    if (!response.isSuccessful) error("সার্ভার থেকে তথ্য পাওয়া যায়নি")
+                    if (!response.isSuccessful) throw IOException("সার্ভার থেকে তথ্য পাওয়া যায়নি")
                     val root = Json.parseToJsonElement(response.body?.string().orEmpty()).jsonObject
                     root["features"]?.jsonArray.orEmpty().mapNotNull { feature ->
                         val obj = feature.jsonObject
@@ -80,7 +85,7 @@ fun EarthquakeScreen() {
                     Text("ভূমিকম্প", color = Color(0xFF172B43), fontSize = 27.sp, fontWeight = FontWeight.Bold)
                     Text("বিশ্বজুড়ে গত ২৪ ঘণ্টার রিপোর্ট", color = Color(0xFF64758B), fontSize = 12.sp)
                 }
-                IconButton(onClick = { kotlinx.coroutines.MainScope().launch { load() } }, enabled = !loading) {
+                IconButton(onClick = { scope.launch { load() } }, enabled = !loading) {
                     if (loading) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
                     else Icon(Icons.Default.Refresh, "রিফ্রেশ", tint = Color(0xFF078A83))
                 }
