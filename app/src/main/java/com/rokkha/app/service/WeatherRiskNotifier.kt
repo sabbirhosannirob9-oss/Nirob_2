@@ -42,7 +42,7 @@ object WeatherRiskNotifier {
 
         val details = risks.joinToString(" • ") { it.title }
         val notification = NotificationCompat.Builder(appContext, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("সম্ভাব্য আবহাওয়া ঝুঁকি")
             .setContentText(details)
             .setStyle(NotificationCompat.BigTextStyle().bigText(
