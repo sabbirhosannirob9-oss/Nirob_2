@@ -34,7 +34,8 @@ object WeatherRiskNotifier {
         }
         if (preferences.getString(LAST_RISK_KEY, null) == signature) return
 
-        if (ContextCompat.checkSelfPermission(
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
                 appContext, Manifest.permission.POST_NOTIFICATIONS
             ) != PackageManager.PERMISSION_GRANTED
         ) return
