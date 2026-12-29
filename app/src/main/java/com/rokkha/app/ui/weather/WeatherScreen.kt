@@ -37,7 +37,7 @@ private val Teal = Color(0xFF078A83)
 private val Muted = Color(0xFF64758B)
 
 @Composable
-fun WeatherScreen() {
+fun WeatherScreen(onOpenMap: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val locationHelper = remember(context) { LocationHelper(context) }
@@ -124,14 +124,14 @@ fun WeatherScreen() {
                 Text(message, Modifier.padding(14.dp), color = Color(0xFF855A16))
             }
         }
-        item { Text("আজকের বিস্তারিত", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+        item {\n            Card(onClick = onOpenMap, colors = CardDefaults.cardColors(containerColor = Color(0xFFE4F2FF)), shape = RoundedCornerShape(16.dp)) {\n                Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {\n                    Icon(Icons.Default.LocationOn, null, tint = Color(0xFF2676B8))\n                    Spacer(Modifier.width(10.dp))\n                    Column(Modifier.weight(1f)) { Text("বাংলাদেশের ৬৪ জেলার মানচিত্র", color = Ink, fontWeight = FontWeight.Bold); Text("জেলা নির্বাচন, স্থানীয় পূর্বাভাস ও বৃষ্টির রাডার", color = Muted, fontSize = 11.sp) }\n                    Text("খুলুন  ›", color = Color(0xFF2676B8), fontWeight = FontWeight.Bold)\n                }\n            }\n        }\n        item { Text("আজকের বিস্তারিত", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 WeatherMetric("আর্দ্রতা", "${current?.humidityPercent ?: "--"}%", Icons.Default.WaterDrop, Modifier.weight(1f))
                 WeatherMetric("বাতাস", "${current?.windSpeedKmh?.toInt() ?: "--"} কিমি/ঘণ্টা", Icons.Default.Air, Modifier.weight(1f))
             }
         }
-        item { Text("ঘণ্টাভিত্তিক পূর্বাভাস", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+        item {\n            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {\n                WeatherMetric("বায়ুচাপ", "${current?.pressureHpa?.toInt() ?: "--"} hPa", Icons.Default.Cloud, Modifier.weight(1f))\n                WeatherMetric("UV Index", current?.uvIndex?.let { String.format(Locale.US, "%.1f", it) } ?: "--", Icons.Default.Cloud, Modifier.weight(1f))\n            }\n        }\n        item { Text("ঘণ্টাভিত্তিক পূর্বাভাস", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
         item {
             androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 itemsIndexed(hourly?.time?.take(24) ?: emptyList()) { index, time ->
@@ -146,7 +146,7 @@ fun WeatherScreen() {
                 }
             }
         }
-        item { Text("৭ দিনের পূর্বাভাস", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
+        item { Text("সূর্যোদয় ও সূর্যাস্ত", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold) }\n        item {\n            val sunrise = daily?.sunrise?.firstOrNull()?.substringAfter("T") ?: "--"\n            val sunset = daily?.sunset?.firstOrNull()?.substringAfter("T") ?: "--"\n            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {\n                WeatherMetric("সূর্যোদয়", sunrise, Icons.Default.Cloud, Modifier.weight(1f))\n                WeatherMetric("সূর্যাস্ত", sunset, Icons.Default.Cloud, Modifier.weight(1f))\n            }\n        }\n        item { Text("৭ দিনের পূর্বাভাস", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
         itemsIndexed(daily?.time ?: emptyList()) { index, day ->
             Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(15.dp)) {
                 Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
