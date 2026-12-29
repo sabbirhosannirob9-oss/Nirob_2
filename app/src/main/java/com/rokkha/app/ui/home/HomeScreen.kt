@@ -13,6 +13,8 @@ import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Emergency
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,7 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.rokkha.app.RokkhaColors
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onOpenSos: () -> Unit = {}) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(Brush.verticalGradient(listOf(Color(0xFF061A35), Color(0xFF020B19))))
@@ -36,7 +38,18 @@ fun HomeScreen() {
     ) {
         Text("রক্ষা", color = RokkhaColors.White, fontSize = 32.sp, fontWeight = FontWeight.Bold)
         Text("নিরাপদ থাকুন, প্রস্তুত থাকুন", color = Color(0xFF9BB8D0), fontSize = 14.sp)
-        Spacer(Modifier.height(22.dp))
+        Spacer(Modifier.height(18.dp))
+        Button(
+            onClick = onOpenSos,
+            modifier = Modifier.fillMaxWidth().height(58.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE52343))
+        ) {
+            Icon(Icons.Filled.Emergency, null, tint = Color.White, modifier = Modifier.size(23.dp))
+            Spacer(Modifier.width(10.dp))
+            Text("জরুরি SOS", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(20.dp))
 
         Surface(
             shape = RoundedCornerShape(20.dp),
