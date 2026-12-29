@@ -35,8 +35,9 @@ private val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
 
 class MainActivity : ComponentActivity() {
     private fun startProtectionAndScheduleWeather() {
-        // Started while the app is visible; Android then manages the foreground service lifecycle.
-        runCatching { ProtectionService.start(this) }
+        // Phone movement must never be presented as an earthquake. Disable the old
+        // accelerometer foreground service and clear its reboot-restart preference.
+        runCatching { ProtectionService.stop(this) }
 
         val fineGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val coarseGranted = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
