@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.BatteryManager
-import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -37,12 +36,12 @@ class SosSender(private val context: Context) {
             "লোকেশন পাওয়া যায়নি"
         }
         val time = SimpleDateFormat("dd-MM-yyyy HH:mm", Locale("bn", "BD")).format(Date())
-        val battery = batteryPercent()
+        val battery = batteryPercent()?.let { "$it%" } ?: "তথ্য নেই"
         val message = buildString {
             appendLine("SOS! আমি বিপদে আছি। আমার অবস্থান:")
             appendLine(locationLine)
             appendLine("সময়: $time")
-            append("ব্যাটারি: $battery%")
+            append("ব্যাটারি: $battery")
         }
 
         return try {
@@ -58,14 +57,14 @@ class SosSender(private val context: Context) {
         }
     }
 
-    private fun batteryPercent(): Int {
+    private fun batteryPercent(): Int? {
         val intent = context.registerReceiver(
             null,
             android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        ) ?: return -1
+        ) ?: return null
         val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
         val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
-        if (level < 0 || scale <= 0) return -1
+        if (level < 0 || scale <= 0) return null
         return (level * 100 / scale).coerceIn(0, 100)
     }
 }
