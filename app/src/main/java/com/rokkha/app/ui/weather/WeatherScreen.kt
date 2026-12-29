@@ -147,6 +147,22 @@ fun WeatherScreen(onOpenMap: () -> Unit = {}) {
                 WeatherMetric("UV Index", current?.uvIndex?.let { String.format(Locale.US, "%.1f", it) } ?: "--", Icons.Default.Cloud, Modifier.weight(1f))
             }
         }
+        item { Text("মাটির আর্দ্রতা · স্তরভিত্তিক", color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold) }
+        item {
+            val h = hourly
+            fun pct(values: List<Double?>?) = values?.firstOrNull()?.let { "${(it * 100).toInt()}%" } ?: "--"
+            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    WeatherMetric("০–৭ সেমি", pct(h?.soilMoisture0To7), Icons.Default.WaterDrop, Modifier.weight(1f))
+                    WeatherMetric("৭–২৮ সেমি", pct(h?.soilMoisture7To28), Icons.Default.WaterDrop, Modifier.weight(1f))
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    WeatherMetric("২৮–১০০ সেমি", pct(h?.soilMoisture28To100), Icons.Default.WaterDrop, Modifier.weight(1f))
+                    WeatherMetric("১০০–২৫৫ সেমি", pct(h?.soilMoisture100To255), Icons.Default.WaterDrop, Modifier.weight(1f))
+                }
+            }
+            Text("এগুলো মডেলভিত্তিক মাটির আর্দ্রতার স্তর; ভূতাত্ত্বিক শিলাস্তর বা ভূমিকম্পের ফোকাল গভীরতা নয়।", color = Muted, fontSize = 10.sp)
+        }
         item { Text("ঘণ্টাভিত্তিক পূর্বাভাস", color = Ink, fontSize = 19.sp, fontWeight = FontWeight.Bold) }
         item {
             androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
